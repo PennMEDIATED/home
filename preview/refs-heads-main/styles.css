@@ -1139,6 +1139,20 @@ button { font: inherit; cursor: pointer; }
   overflow: hidden;
   background: rgba(13,13,12,0.06);
 }
+/* Decorative line icons retain the larger title treatment of cards without
+   photos. Match the tile's title colour and keep spacing on the shared scale. */
+.news-card__icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  flex: 0 0 auto;
+  width: var(--space-1000);
+  height: var(--space-1000);
+  margin-bottom: var(--space-300);
+  color: var(--c-dark);
+}
+.news-card--purple .news-card__icon { color: var(--c-white); }
+
 /* Same 1:1 shape as the small tiles, just blown up — swap the same file in.
    Sized as a fraction of the tile rather than a fixed px so it keeps its
    proportion as the column width changes. */
@@ -1251,4 +1265,3 @@ button { font: inherit; cursor: pointer; }
    — convert that margin to padding rather than removing this.
    ====================================================================== */
 body { display: flow-root; }
-
