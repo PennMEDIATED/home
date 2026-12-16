@@ -8,6 +8,11 @@ name: Pages and branch previews
 on:
   push:
   delete:
+  # GITHUB_TOKEN commits do not trigger another push workflow. Publish the
+  # generated feed after its successful workflow instead.
+  workflow_run:
+    workflows: ['Refresh Instagram grid']
+    types: [completed]
 
 permissions:
   contents: write
@@ -22,13 +27,15 @@ jobs:
     # A `delete` event only matters for branches; skip tag deletions and gh-pages itself.
     if: >-
       (github.event_name == 'push' && github.ref_name != 'gh-pages' && github.ref_type == 'branch') ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch != 'gh-pages') ||
       (github.event_name == 'delete' && github.event.ref_type == 'branch' && github.event.ref != 'gh-pages' && github.event.ref != 'main')
     steps:
       - name: Check out source
-        if: github.event_name == 'push'
+        if: github.event_name != 'delete'
         uses: actions/checkout@v4
         with:
           path: src
+          ref: ${{ github.event.workflow_run.head_branch || github.ref_name }}
 
       - name: Check out gh-pages
         uses: actions/checkout@v4
@@ -39,8 +46,8 @@ jobs:
 
       - name: Publish
         env:
-          EVENT: ${{ github.event_name }}
-          BRANCH: ${{ github.event.ref || github.ref_name }}
+          EVENT: ${{ github.event_name == 'workflow_run' && 'push' || github.event_name }}
+          BRANCH: ${{ github.event.workflow_run.head_branch || github.event.ref || github.ref_name }}
           REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -69,3 +76,4 @@ jobs:
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
           git commit -q -m "Publish $BRANCH ($EVENT)"
           git push origin HEAD:gh-pages
+
