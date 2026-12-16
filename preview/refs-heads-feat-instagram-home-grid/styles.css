@@ -125,6 +125,7 @@ button { font: inherit; cursor: pointer; }
 .research-cta__inner,
 .about-center__inner,
 .faculty-cta__inner,
+.instagram__inner,
 .footer__inner,
 .footer__bottom {
   width: 100%;
@@ -1265,3 +1266,66 @@ button { font: inherit; cursor: pointer; }
    — convert that margin to padding rather than removing this.
    ====================================================================== */
 body { display: flow-root; }
+
+
+/* Instagram: a quiet six-square grid beneath the orange faculty band. */
+.instagram { padding-block: var(--space-1000); background: var(--c-white); }
+.instagram__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-200);
+  padding-bottom: var(--space-300);
+  border-bottom: 1px solid rgba(13,13,12,0.08);
+}
+.instagram__title {
+  font-family: var(--f-sans);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.instagram__profile {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  border-bottom: 1px solid rgba(13,13,12,0.35);
+  transition: color 0.15s, border-color 0.15s;
+}
+.instagram__profile:hover { color: var(--c-red-dark); border-color: var(--c-red-dark); }
+.instagram__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-150);
+  margin-top: var(--space-600);
+}
+.instagram__tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--c-light-bg);
+}
+.instagram__tile img { width: 100%; height: 100%; object-fit: cover; }
+.instagram__tile > span {
+  position: absolute;
+  right: var(--space-150);
+  top: var(--space-150);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--c-dark);
+  color: var(--c-white);
+}
+.instagram__tile--empty { border: 1px solid rgba(13,13,12,0.08); }
+.instagram__tile:hover > span { background: var(--c-accent); }
+.instagram__tile:focus-visible, .instagram__profile:focus-visible {
+  outline: 3px solid var(--c-accent);
+  outline-offset: 4px;
+}
+.instagram__status { margin-top: var(--space-200); font-size: var(--fs-small); color: var(--c-gray-dark); }
+@media (max-width: 600px) {
+  .instagram { padding-block: var(--space-600); }
+  .instagram__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-100); }
+}

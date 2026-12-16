@@ -6,6 +6,10 @@ The homepage for the [Center on Media, Technology and Democracy](https://mediate
 - `styles.css` — all styling (design tokens live at the top in `:root`)
 - `assets/` — images, GIFs, and `broadcast-tower.html` (the interactive hero graphic, embedded via iframe)
 
+## Instagram grid
+
+The six-post grid below the affiliated faculty section refreshes through the Instagram API. See [INSTAGRAM.md](INSTAGRAM.md) for the one-time account connection, token renewal and hourly refresh workflow.
+
 ## Updating content
 
 The **What's New** grid is a fixed bento layout: **4 columns × 3 rows = 12 cells,
@@ -541,3 +545,4 @@ Hover is **movement, not colour** — a lift or nudge. Do not darken or recolour
 A dropdown, `<details>` block or expand/collapse control uses one affordance sitewide: a **chevron SVG** (`M2 5l5 5 5-5`, 13×13, `--c-red-dark` stroke, `stroke-width: 1.8`) beside a `--c-red-dark` label at `--fs-small`, rotating `180deg` on open with `transition: transform 0.25s`. See `llm-civic-discourse`'s "Full summary & details" toggle for the reference implementation.
 
 Never leave the marker to the browser — style `<select>` with `appearance: none` and supply the chevron, and hide the native `<summary>` marker. The `↗` circle badge is category 4's language and does not belong on a disclosure control.
+
