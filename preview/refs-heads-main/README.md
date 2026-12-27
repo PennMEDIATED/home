@@ -119,7 +119,8 @@ satisfy the square rule. Keep the square tiles for stills.
 
 **The one exception is ISCSS Jobs**, a 16:10 recording in a square tile. A
 `:has(video)` rule in `styles.css` gives a square tile's media box a 16:10 shape
-when it holds a video, so nothing is cropped. Upload those at **800 × 500**.
+when it holds a video, so nothing is cropped, and sets its title at `--fs-h3`
+like the tiles with no image. Upload those at **800 × 500**.
 
 ### A card with no image
 
