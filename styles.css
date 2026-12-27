@@ -1153,6 +1153,20 @@ button { font: inherit; cursor: pointer; }
 }
 .news-card--purple .news-card__icon { color: var(--c-white); }
 
+/* A screen recording in a small tile (ISCSS Jobs): the 132px square would cut
+   off both sides, so the box takes the recording's own 16:10 shape instead.
+   The width stops short of the arrow in the corner, and the cap keeps the
+   tile from growing tall in the two-column layout. */
+.news-card--square .news-card__media:has(video) {
+  width: calc(100% - var(--space-400));
+  max-width: 224px;
+  height: auto;
+  aspect-ratio: 16 / 10;
+}
+/* That box is shorter than the square one on narrow columns, which leaves room
+   for the whole description. */
+.news-card--square:has(video) .news-card__desc { -webkit-line-clamp: 5; }
+
 /* Same 1:1 shape as the small tiles, just blown up — swap the same file in.
    Sized as a fraction of the tile rather than a fixed px so it keeps its
    proportion as the column width changes. */
