@@ -1164,7 +1164,9 @@ button { font: inherit; cursor: pointer; }
   aspect-ratio: 16 / 10;
 }
 /* That box is shorter than the square one on narrow columns, which leaves room
-   for the whole description. */
+   for the whole description, and for the same title size as the tiles without
+   an image. */
+.news-card--square:has(video) .news-card__title { font-size: var(--fs-h3); }
 .news-card--square:has(video) .news-card__desc { -webkit-line-clamp: 5; }
 
 /* Same 1:1 shape as the small tiles, just blown up — swap the same file in.
