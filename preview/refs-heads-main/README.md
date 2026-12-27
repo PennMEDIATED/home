@@ -117,6 +117,10 @@ recordings are almost always landscape, so they fit 16:9 without losing their
 sides — and a motion asset that never moves between slots does not need to
 satisfy the square rule. Keep the square tiles for stills.
 
+**The one exception is ISCSS Jobs**, a 16:10 recording in a square tile. A
+`:has(video)` rule in `styles.css` gives a square tile's media box a 16:10 shape
+when it holds a video, so nothing is cropped. Upload those at **800 × 500**.
+
 ### A card with no image
 
 A card can run without one. A `:has()` rule detects the missing media box and
@@ -153,7 +157,7 @@ Current assignment, which satisfies the rule at every width:
 |---|---|---|
 | Feature (2×2) | New Report on Monitoring LLMs | white |
 | Square | New Grants RFP and Data Sharing Program | purple |
-| Square | Two New Postdoc Openings | orange |
+| Square | Launching ISCSS Jobs | orange |
 | Wide | Launching the Research Compendium | brush (white + soft brand-colour pools) |
 | Square | Welcoming New Knight Fellows | orange |
 | Square | Partnering with Digital Forensic Research Lab | purple |
